@@ -15,7 +15,7 @@
   html, body { margin: 0; height: 100%; }
   body { font-family: var(--font-sans); color: var(--ink); background: var(--bg); letter-spacing: -0.01em; }
   .wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; padding: 24px; }
-  aside { width: 280px; display: flex; flex-direction: column; gap: 24px; }
+  aside { width: 280px; display: flex; flex-direction: column; gap: 20px; }
   h1 { margin: 0; font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
   .sub { margin: 8px 0 0; font-size: 14px; line-height: 21px; color: var(--text-secondary); }
   .group { display: flex; flex-direction: column; gap: 4px; }
@@ -23,7 +23,6 @@
   .group a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
   .group a:hover { background: var(--surface); }
   .group a[aria-current="page"] { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 700; }
-  .group a span { font-size: 12px; font-weight: 700; color: var(--text-tertiary); min-width: 36px; }
   .restart { height: 44px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: 700 14px var(--font-sans); cursor: pointer; }
   .restart:hover { background: var(--surface-sunken); }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -38,22 +37,31 @@
   <aside>
     <div>
       <h1>여럿이 식당 정하고<br>예약하기</h1>
-      <p class="sub">방장 수아의 시점으로 모임을 만들고, 후보를 모으고, 예약을 확정하기까지의 흐름이에요.</p>
+      <p class="sub">모임을 만들고, 후보를 모으고, 예약을 확정하기까지의 흐름이에요.</p>
     </div>
-    <nav class="group" aria-label="기본 흐름">
-      <h2>기본 흐름</h2>
-      <a href="V3-1-Create.dc.html" target="proto"><span>V3-1</span>모임 만들기</a>
-      <a href="V3-2-Board-Anchor.dc.html" target="proto"><span>V3-2</span>라이브 보드</a>
-      <a href="V3-5-Detail.dc.html" target="proto"><span>V3-5</span>후보 자세히 · 반응</a>
-      <a href="V3-6-Quorum.dc.html" target="proto"><span>V3-6</span>예약 제안</a>
-      <a href="V3-10-Status.dc.html" target="proto"><span>V3-10</span>예약 진행 상황</a>
-      <a href="V3-11-ManualSync.dc.html" target="proto"><span>V3-11</span>바뀐 내용 반영</a>
-      <a href="V3-12-Ticket.dc.html" target="proto"><span>V3-12</span>확정 티켓</a>
+    <nav class="group" aria-label="모임 생성">
+      <h2>모임 생성</h2>
+      <a href="V3-1-Create.dc.html" target="proto">모임 만들기</a>
     </nav>
-    <nav class="group" aria-label="후보 추가 흐름">
-      <h2>후보 추가 흐름</h2>
-      <a href="V3-7-AddSheet.dc.html" target="proto"><span>V3-7</span>후보 추가 시트</a>
-      <a href="V3-9-Board-Added.dc.html" target="proto"><span>V3-9</span>후보 추가 직후 보드</a>
+    <nav class="group" aria-label="후보지 추천 및 조건 수렴">
+      <h2>후보지 추천 및 조건 수렴</h2>
+      <a href="V3-2-Board-Anchor.dc.html" target="proto">라이브 보드</a>
+    </nav>
+    <nav class="group" aria-label="후보지 추가">
+      <h2>후보지 추가</h2>
+      <a href="V3-7-AddSheet.dc.html" target="proto">후보 추가 시트</a>
+      <a href="V3-9-Board-Added.dc.html" target="proto">후보 추가 직후 보드</a>
+    </nav>
+    <nav class="group" aria-label="투표 및 합의">
+      <h2>투표 및 합의</h2>
+      <a href="V3-5-Detail.dc.html" target="proto">후보 자세히 · 반응</a>
+      <a href="V3-6-Quorum.dc.html" target="proto">예약 제안</a>
+    </nav>
+    <nav class="group" aria-label="예약">
+      <h2>예약</h2>
+      <a href="V3-10-Status.dc.html" target="proto">예약 진행 상황</a>
+      <a href="V3-11-ManualSync.dc.html" target="proto">바뀐 내용 반영</a>
+      <a href="V3-12-Ticket.dc.html" target="proto">확정 티켓</a>
     </nav>
     <button class="restart" type="button" id="restart">처음부터 다시 보기</button>
     <p class="note">화면 속 버튼을 눌러 다음 단계로 이동해요. 왼쪽 목록으로 원하는 화면에 바로 갈 수 있어요.</p>

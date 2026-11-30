@@ -1,7 +1,7 @@
 {
   "name": "daum-moim-prototype",
   "version": "1.0.0",
-  "description": "여럿이 식당 정하고 예약하기 — 방장 수아 시점 프로토타입 (390×844)",
+  "description": "여럿이 식당 정하고 예약하기 — 모바일 프로토타입 (390×844)",
   "scripts": {
     "build": "node build.mjs",
     "check": "node check.mjs"
