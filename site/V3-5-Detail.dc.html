@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V3-5 후보 자세히 · 반응</title>
+<meta name="viewport" content="width=390, initial-scale=1, viewport-fit=cover">
+<style>x-dc{display:none}html,body{margin:0;background:#F5F6F8}#dc-root{width:390px;margin:0 auto}</style>
+<script src="./dc.js"></script>
+<link rel="stylesheet" href="ds/daum-moim/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+.cta{transition:background-color .15s ease,box-shadow .15s ease}
+.cta:hover{background:var(--ink-hover);color:var(--on-ink)}
+.cta:active{background:var(--ink-pressed);color:var(--on-ink)}
+.glass{background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);backdrop-filter:blur(var(--blur-glass)) saturate(180%);border:1px solid var(--glass-edge);box-shadow:var(--shadow-glass)}
+.circ{width:44px;height:44px;border-radius:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer;padding:0}
+.cta{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);box-sizing:border-box;border-radius:var(--radius-pill);border:0;background:var(--ink);color:var(--on-ink);font:700 16px var(--font-sans);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:var(--shadow-cta);cursor:pointer}
+.sub{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);border-radius:var(--radius-pill);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 16px var(--font-sans);color:var(--ink);text-decoration:none;cursor:pointer}
+.cap{font-size:12px;line-height:17px;color:var(--text-secondary)}
+.lbl{font-size:13px;font-weight:500;color:var(--text-secondary)}
+.h1{margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-0.02em}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.pick{height:34px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--text-secondary);box-sizing:border-box;font:500 13px var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.pick[aria-pressed="true"]{background:var(--ink-subtle);border-color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--ink);color:var(--ink);font-weight:700}
+.pick[aria-pressed="true"]:not(.react)::before{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat}
+.sub.soft{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
+.sub.soft:hover{background:var(--surface-sunken)}
+.cta:focus-visible,.sub:focus-visible,.pick:focus-visible,.circ:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cta[aria-disabled="true"]{background:var(--disabled-surface);color:var(--disabled-text);box-shadow:none;cursor:not-allowed}
+.sub.glass:hover{background:var(--surface)}
+.av{width:24px;height:24px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--on-ink);border:2px solid var(--surface)}
+.av.wait{background:var(--surface);color:var(--text-tertiary);border:1.5px dashed var(--line-strong)}
+.field{display:flex;align-items:center;gap:8px;height:50px;box-sizing:border-box;padding:0 16px;border-radius:25px;background:var(--surface);border:1px solid var(--line-strong)}
+.field input{flex:1;min-width:0;border:0;padding:0;background:none;font:500 15px var(--font-sans);color:var(--ink)}
+.lock{display:flex;gap:6px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--must-tint);color:var(--must-text);font-size:12px;line-height:17px;font-weight:500}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); color: var(--ink); letter-spacing: -0.01em">
+  <main style="position: absolute; inset: 0; padding: 72px 16px 150px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; gap: 14px; align-items: center">
+      <span role="img" aria-label="다이닝 온 대표 메뉴" style="width: 88px; height: 88px; flex-shrink: 0; border-radius: 20px; background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%2325262B%22/%3E%3Crect x=%228%22 y=%2226%22 width=%2280%22 height=%2244%22 rx=%2212%22 fill=%22%233B3C42%22/%3E%3Crect x=%2212%22 y=%2230%22 width=%2272%22 height=%2236%22 rx=%2210%22 fill=%22%23F1ECE3%22/%3E%3Cpath d=%22M22 48c8-12 30-14 44-6l8-6v24l-8-6c-14 8-36 6-44-6z%22 fill=%22%23C88A3E%22/%3E%3Cpath d=%22M28 48c8-8 26-9 36-4%22 stroke=%22%239A6528%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M32 52c8 4 22 4 30 0%22 stroke=%22%239A6528%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3Ccircle cx=%2228%22 cy=%2246%22 r=%222%22 fill=%22%232A1E14%22/%3E%3Cg stroke=%22%23B9732F%22 stroke-width=%221.2%22%3E%3Cpath d=%22M40 41v14M46 40v16M52 40v16M58 41v14%22/%3E%3C/g%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%229%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%226%22 fill=%22%23D9C28A%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%227%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%224.5%22 fill=%22%236E9C47%22/%3E%3C/svg%3E') center / cover no-repeat, #25262B"></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <h1 class="h1">다이닝 온</h1>
+        <span class="cap">한식 · 1인 3.0만원 · 을지로3가역 2분 · 조용해요 · 룸</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column">
+      <span class="lbl" style="padding-bottom: 2px">우리 조건과 맞춰보기 (3명 기준)</span>
+      <sc-for list="{{ conds }}" as="c" hint-placeholder-count="4">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px">
+          <span style="display: flex; gap: 5px; align-items: center"><sc-if value="{{ c.must }}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="꼭 지킬 조건" style="color: var(--must-solid)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></sc-if>{{ c.label }}</span>
+          <span style="{{ c.style }}">{{ c.value }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span class="lbl">이곳 어때요?</span>
+      <div style="display: flex; gap: 8px">
+        <button class="pick react" aria-pressed="{{ liked }}" onClick="{{ like }}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5.5a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.2 20H7"/></svg>가고 싶어요 {{ likeCount }}
+        </button>
+        <button class="pick react" aria-pressed="{{ noped }}" onClick="{{ nope }}">못 가요</button>
+      </div>
+      <span style="display: flex; align-items: center; gap: 6px" class="cap">
+        <span style="display: flex"><span class="av" style="background: var(--member-1)">수</span><span class="av" style="margin-left: -6px; background: var(--member-3)">서</span><sc-if value="{{ liked }}" hint-placeholder-val="{{ false }}"><span class="av" style="margin-left: -6px; background: var(--member-2)">지</span></sc-if></span>
+        {{ likeText }}
+      </span>
+    </div>
+
+    <sc-if value="{{ showReasons }}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line)">
+        <span style="font-size: 14px; font-weight: 700">어떤 점이 어려워요?</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4"><button class="pick" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
+        </div>
+        <sc-if value="{{ custom }}" hint-placeholder-val="{{ false }}">
+          <div class="field" style="height: 44px"><input aria-label="직접 입력" maxlength="18" value="{{ customText }}" onChange="{{ onCustom }}" placeholder="18자 이내로 적어 주세요"><span class="cap" style="flex-shrink: 0">{{ customLen }}/18</span></div>
+        </sc-if>
+        <span class="cap">{{ reasonNote }}</span>
+      </section>
+    </sc-if>
+  </main>
+
+  <nav style="position: absolute; top: 0; left: 0; right: 0; height: 64px; padding: 10px 16px 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
+    <a href="V3-2-Board-Anchor.dc.html" class="circ glass" aria-label="보드로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <span class="glass" style="height: 36px; padding: 0 14px; border-radius: 18px; display: flex; align-items: center; font-size: 13px; font-weight: 500">후보 자세히</span>
+    <a href="https://place.map.kakao.com/2055026654" target="_blank" rel="noopener" class="circ glass" aria-label="카카오맵에서 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13"/></svg></a>
+  </nav>
+
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(to top, var(--bg) 64%, rgba(245,246,248,0))">
+    <sc-if value="{{ quorum }}" hint-placeholder-val="{{ false }}">
+      <a href="V3-6-Quorum.dc.html" class="cta">예약 제안 보기</a>
+    </sc-if>
+    <sc-if value="{{ noQuorum }}" hint-placeholder-val="{{ true }}">
+      <a href="V3-2-Board-Anchor.dc.html" class="sub soft" style="width: 100%">보드로 돌아가기</a>
+    </sc-if>
+    <span class="cap">{{ footCap }}</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["반응 전","가고 싶어요","못 가요 이유"],"default":"반응 전","section":"시연 상태"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.seed(props.demo); }
+  seed(d) { return d === '가고 싶어요' ? { r: 'like', why: null, ct: '' } : d === '못 가요 이유' ? { r: 'nope', why: '최근에 가봤어요', ct: '' } : { r: null, why: null, ct: '' }; }
+  componentDidUpdate(prev) { if (prev.demo !== this.props.demo) this.setState(this.seed(this.props.demo)); }
+  renderVals() {
+    const { r, why } = this.state;
+    const liked = r === 'like';
+    const v = (t, k) => ({ value: t, style: 'font-weight: 700; color: ' + (k === 'ok' ? 'var(--ok-text)' : k === 'wait' ? 'var(--wait-text)' : 'var(--text-secondary)') });
+    const B = 'flex: 1; height: 50px; border-radius: 25px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 14px var(--font-sans); cursor: pointer; ';
+    const RS = ['최근에 가봤어요', '금요일엔 웨이팅이 길어요', '이동 동선이 조금 애매해요', '대화하기엔 시끄러울 것 같아요', '직접 입력'];
+    const ct = this.state.ct || '';
+    return {
+      conds: [
+        Object.assign({ label: '주차', must: true }, v('4대 가능', 'ok')),
+        Object.assign({ label: '갑각류 제외', must: true }, v('메뉴 표기 있음', 'ok')),
+        Object.assign({ label: '이동 시간', must: false }, v('평균 28분, 편차 9분', 'ok')),
+        Object.assign({ label: '예산', must: false }, v('모두 예산 안', 'ok'))
+      ],
+      liked,
+      likeCount: liked ? 3 : 2,
+      likeText: liked ? '나, 서준, 지민이 가고 싶어 해요.' : '서준, 지민이 가고 싶어 해요.',
+      like: () => this.setState({ r: liked ? null : 'like', why: null }),
+      nope: () => this.setState({ r: r === 'nope' ? null : 'nope' }),
+      likeStyle: B + (liked ? 'border: 0; background: var(--ink); color: var(--on-ink)' : 'border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink)'),
+      nopeStyle: B + (r === 'nope' ? 'border: 1.5px solid var(--ink); background: var(--ink-subtle); color: var(--ink)' : 'border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink)'),
+      showReasons: r === 'nope', noped: r === 'nope',
+      reasons: RS.map((label) => ({ label: label === '직접 입력' ? '+ 직접 입력' : label, on: why === label, pick: () => this.setState({ why: why === label ? null : label }) })),
+      custom: why === '직접 입력', customText: ct, customLen: ct.length, onCustom: (e) => this.setState({ ct: e.target.value.slice(0, 18) }),
+      reasonNote: why ? '보드 카드에 내 이름과 이유가 함께 보여요. 칩을 다시 누르면 취소돼요.' : '하나만 누르면 바로 반영돼요. 이름과 이유가 카드에 함께 보여요.',
+      quorum: liked, noQuorum: !liked,
+      footCap: liked ? '3명이 좋다고 했어요. 반응은 (목) 오후 6:00 전까지 바꿀 수 있어요.' : '반응은 (목) 오후 6:00 전까지 언제든 바꿀 수 있어요.'
+    };
+  }
+}
+</script>
+</body>
+</html>

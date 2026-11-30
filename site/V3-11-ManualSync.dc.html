@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V3-11 바뀐 내용 반영 시트</title>
+<meta name="viewport" content="width=390, initial-scale=1, viewport-fit=cover">
+<style>x-dc{display:none}html,body{margin:0;background:#F5F6F8}#dc-root{width:390px;margin:0 auto}</style>
+<script src="./dc.js"></script>
+<link rel="stylesheet" href="ds/daum-moim/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+.cta{transition:background-color .15s ease,box-shadow .15s ease}
+.cta:hover{background:var(--ink-hover);color:var(--on-ink)}
+.cta:active{background:var(--ink-pressed);color:var(--on-ink)}
+.glass{background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);backdrop-filter:blur(var(--blur-glass)) saturate(180%);border:1px solid var(--glass-edge);box-shadow:var(--shadow-glass)}
+.circ{width:44px;height:44px;border-radius:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer;padding:0}
+.cta{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);box-sizing:border-box;border-radius:var(--radius-pill);border:0;background:var(--ink);color:var(--on-ink);font:700 16px var(--font-sans);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:var(--shadow-cta);cursor:pointer}
+.sub{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);border-radius:var(--radius-pill);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 16px var(--font-sans);color:var(--ink);text-decoration:none;cursor:pointer}
+.cap{font-size:12px;line-height:17px;color:var(--text-secondary)}
+.lbl{font-size:13px;font-weight:500;color:var(--text-secondary)}
+.h1{margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-0.02em}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.pick{height:34px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--text-secondary);box-sizing:border-box;font:500 13px var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.pick[aria-pressed="true"]{background:var(--ink-subtle);border-color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--ink);color:var(--ink);font-weight:700}
+.pick[aria-pressed="true"]:not(.react)::before{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat}
+.sub.soft{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
+.sub.soft:hover{background:var(--surface-sunken)}
+.cta:focus-visible,.sub:focus-visible,.pick:focus-visible,.circ:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cta[aria-disabled="true"]{background:var(--disabled-surface);color:var(--disabled-text);box-shadow:none;cursor:not-allowed}
+.sub.glass:hover{background:var(--surface)}
+.av{width:24px;height:24px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--on-ink);border:2px solid var(--surface)}
+.av.wait{background:var(--surface);color:var(--text-tertiary);border:1.5px dashed var(--line-strong)}
+.field{display:flex;align-items:center;gap:8px;height:50px;box-sizing:border-box;padding:0 16px;border-radius:25px;background:var(--surface);border:1px solid var(--line-strong)}
+.field input{flex:1;min-width:0;border:0;padding:0;background:none;font:500 15px var(--font-sans);color:var(--ink)}
+.lock{display:flex;gap:6px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--must-tint);color:var(--must-text);font-size:12px;line-height:17px;font-weight:500}
+
+</style>
+<style>
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row2:last-child{border-bottom:0}
+.k{color:var(--text-secondary);font-size:13px}
+.st{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700}
+.dot{width:22px;height:22px;flex-shrink:0;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.new{padding:1px 6px;border-radius:6px;background:var(--wait-tint);color:var(--ink);font-weight:700}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); color: var(--ink); letter-spacing: -0.01em">
+  <div aria-hidden="true" style="position: absolute; inset: 0; padding: 80px 16px; display: flex; flex-direction: column; gap: 12px; filter: blur(2px); opacity: .6">
+    <span style="height: 28px; width: 120px; border-radius: 14px; background: var(--wait-tint)"></span>
+    <span style="height: 32px; width: 250px; border-radius: 8px; background: var(--line)"></span>
+    <span style="height: 260px; border-radius: 22px; background: var(--surface)"></span>
+  </div>
+  <div style="position: absolute; inset: 0; background: rgba(17,19,24,0.36)"></div>
+
+  <section role="dialog" aria-modal="true" aria-labelledby="v11-t" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px 26px; box-sizing: border-box; border-radius: 22px 22px 0 0; background: var(--surface); display: flex; flex-direction: column; gap: 18px">
+    <span style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: var(--line-strong)"></span>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span class="lbl">다이닝 온 · 12월 4일 (금)</span>
+      <h1 id="v11-t" class="h1">가게에서 바뀐 것만 골라 주세요</h1>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">시간</span>
+      <div role="radiogroup" aria-label="시간" style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{ times }}" as="o" hint-placeholder-count="4"><button class="pick" role="radio" aria-checked="{{ o.on }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">좌석</span>
+      <div role="radiogroup" aria-label="좌석" style="display: flex; gap: 8px">
+        <sc-for list="{{ seats }}" as="o" hint-placeholder-count="2"><button class="pick" role="radio" aria-checked="{{ o.on }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+
+    <div role="status" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 16px; background: var(--surface-sunken)">
+      <span class="lbl">이렇게 확정돼요</span>
+      <sc-if value="{{ changed }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ diffs }}" as="d" hint-placeholder-count="1">
+          <span style="font-size: 14px"><span class="k">{{ d.k }}</span>&nbsp;&nbsp;<s style="color: var(--text-tertiary)">{{ d.from }}</s> → <span class="new">{{ d.to }}</span></span>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{ same }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 14px">바뀐 내용 없이 요청한 그대로 확정돼요.</span>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+      <a href="V3-12-Ticket.dc.html" class="cta" style="width: 100%">이 내용으로 확정하기</a>
+      <span class="cap" style="text-align: center">가게와 전화나 문자로 합의한 내용만 반영해 주세요.</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { time: '오후 7:30', seat: '룸' }; }
+  renderVals() {
+    const { time, seat } = this.state;
+    const T0 = '오후 7:00', S0 = '룸';
+    const diffs = [];
+    if (time !== T0) diffs.push({ k: '시간', from: T0, to: time });
+    if (seat !== S0) diffs.push({ k: '좌석', from: S0, to: seat });
+    return {
+      times: ['오후 6:30', T0, '오후 7:30', '오후 8:00'].map((label) => ({ label: label === T0 ? label + ' (요청)' : label, on: time === label, pick: () => this.setState({ time: label }) })),
+      seats: ['룸', '홀'].map((label) => ({ label: label === S0 ? label + ' (요청)' : label, on: seat === label, pick: () => this.setState({ seat: label }) })),
+      diffs, changed: diffs.length > 0, same: diffs.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

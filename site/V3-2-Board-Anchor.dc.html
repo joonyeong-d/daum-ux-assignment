@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V3-2 라이브 보드 · 1명 기준</title>
+<meta name="viewport" content="width=390, initial-scale=1, viewport-fit=cover">
+<style>x-dc{display:none}html,body{margin:0;background:#F5F6F8}#dc-root{width:390px;margin:0 auto}</style>
+<script src="./dc.js"></script>
+<link rel="stylesheet" href="ds/daum-moim/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+.cta{transition:background-color .15s ease,box-shadow .15s ease}
+.cta:hover{background:var(--ink-hover);color:var(--on-ink)}
+.cta:active{background:var(--ink-pressed);color:var(--on-ink)}
+.glass{background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);backdrop-filter:blur(var(--blur-glass)) saturate(180%);border:1px solid var(--glass-edge);box-shadow:var(--shadow-glass)}
+.circ{width:44px;height:44px;border-radius:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer;padding:0}
+.cta{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);box-sizing:border-box;border-radius:var(--radius-pill);border:0;background:var(--ink);color:var(--on-ink);font:700 16px var(--font-sans);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:var(--shadow-cta);cursor:pointer}
+.sub{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);border-radius:var(--radius-pill);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 16px var(--font-sans);color:var(--ink);text-decoration:none;cursor:pointer}
+.cap{font-size:12px;line-height:17px;color:var(--text-secondary)}
+.lbl{font-size:13px;font-weight:500;color:var(--text-secondary)}
+.h1{margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-0.02em}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.pick{height:34px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--text-secondary);box-sizing:border-box;font:500 13px var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.pick[aria-pressed="true"]{background:var(--ink-subtle);border-color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--ink);color:var(--ink);font-weight:700}
+.pick[aria-pressed="true"]:not(.react)::before{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat}
+.sub.soft{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
+.sub.soft:hover{background:var(--surface-sunken)}
+.cta:focus-visible,.sub:focus-visible,.pick:focus-visible,.circ:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cta[aria-disabled="true"]{background:var(--disabled-surface);color:var(--disabled-text);box-shadow:none;cursor:not-allowed}
+.sub.glass:hover{background:var(--surface)}
+.av{width:24px;height:24px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--on-ink);border:2px solid var(--surface)}
+.av.wait{background:var(--surface);color:var(--text-tertiary);border:1.5px dashed var(--line-strong)}
+.field{display:flex;align-items:center;gap:8px;height:50px;box-sizing:border-box;padding:0 16px;border-radius:25px;background:var(--surface);border:1px solid var(--line-strong)}
+.field input{flex:1;min-width:0;border:0;padding:0;background:none;font:500 15px var(--font-sans);color:var(--ink)}
+.lock{display:flex;gap:6px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--must-tint);color:var(--must-text);font-size:12px;line-height:17px;font-weight:500}
+.btn-ol{position:relative;flex-shrink:0;height:40px;padding:0 14px;border-radius:var(--radius-pill);box-sizing:border-box;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font:700 13px var(--font-sans);display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn-ol::after{content:"";position:absolute;inset:-2px}
+.btn-ol:hover{background:var(--ink-subtle)}
+.btn-ol:active{background:var(--line)}
+.btn-ol:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); color: var(--ink); letter-spacing: -0.01em">
+  <main style="position: absolute; inset: 0; padding: 72px 16px 132px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h1 class="h1">금요일 저녁, 어디서 볼까요?</h1>
+      <div role="status" style="{{ pillStyle }}">
+        <span style="{{ dotStyle }}"></span>
+        <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 700">{{ pillTitle }}</span>
+          <span style="font-size: 12px; line-height: 17px; color: var(--text-secondary)">{{ pillSub }}</span>
+        </span>
+      </div>
+    </div>
+
+    <div role="status" aria-label="참여자 현황" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line)">
+      <span style="display: flex">
+        <sc-for list="{{ members }}" as="m" hint-placeholder-count="5"><span class="{{ m.cls }}" style="{{ m.style }}">{{ m.init }}</span></sc-for>
+      </span>
+      <span style="flex: 1; font-size: 12px; line-height: 17px; color: var(--text-secondary)">{{ memberText }}</span>
+      <button class="btn-ol" onClick="{{ copyLink }}" aria-label="모임 링크 복사"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>{{ chipCopyLabel }}</button>
+    </div>
+
+    <sc-if value="{{ isShift }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">만날 동네</span>
+        <div style="display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none">
+          <sc-for list="{{ areas }}" as="a" hint-placeholder-count="3"><button class="pick" aria-pressed="{{ a.on }}" onClick="{{ a.pick }}">{{ a.label }}<span style="{{ a.subStyle }}">{{ a.sub }}</span></button></sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showRefresh }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ refresh }}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--ink-subtle); color: var(--ink); font: 500 13px var(--font-sans); cursor: pointer; text-align: left">
+        <span>중간 지점이 바뀌어 새 추천 3곳이 있어요.</span><span style="font-weight: 700; flex-shrink: 0">보기</span>
+      </button>
+    </sc-if>
+
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span class="lbl">{{ listLabel }}</span>
+      <sc-if value="{{ prefApplied }}" hint-placeholder-val="{{ false }}">
+        <span role="status" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 10px; background: var(--ok-tint); color: var(--ok-text); font-size: 12px; font-weight: 700"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{ prefAppliedText }}</span>
+      </sc-if>
+    </div>
+    <sc-if value="{{ showPrefNudge }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line)">
+        <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 18px; color: var(--text-secondary)">음식 취향·예산·분위기를 알려주면 <br>지금 후보를 더 잘 맞춰 드려요.</span>
+        <button class="btn-ol" onClick="{{ openPref }}" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>맞춤 추천받기</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showNudge }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: var(--wait-tint); color: var(--wait-text)">
+        <span style="flex: 1; font-size: 13px; line-height: 18px; font-weight: 500">후보가 줄었어요. 조건에 맞는 다른 곳을 더 볼까요?</span>
+        <a href="{{ addHref }}" class="pick" style="text-decoration: none">더 보기</a>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+      <div style="{{ c.cardStyle }}">
+        <sc-if value="{{ c.vetoed }}" hint-placeholder-val="{{ false }}">
+          <span style="display: flex; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--text-secondary)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>{{ c.vetoText }}</span>
+        </sc-if>
+        <a href="V3-5-Detail.dc.html" aria-label="{{ c.ariaOpen }}" style="display: block; text-decoration: none; color: var(--ink)">
+          <span style="display: flex; gap: 12px; align-items: flex-start">
+            <span style="{{ c.thumbStyle }}"></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <span style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
+                <span style="{{ c.nameStyle }}">{{ c.name }}</span>
+                <sc-if value="{{ c.isTop }}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--rank-tint); color: var(--rank-text)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>현재 1위</span></sc-if>
+                <sc-if value="{{ c.showTag }}" hint-placeholder-val="{{ true }}"><span style="{{ c.tagStyle }}">{{ c.tag }}</span></sc-if>
+              </span>
+              <span class="cap">{{ c.meta }}</span>
+              <span style="display: flex; gap: 6px; flex-wrap: wrap">
+                <sc-for list="{{ c.chips }}" as="k" hint-placeholder-count="2"><span class="chip" style="{{ k.style }}">{{ k.label }}</span></sc-for>
+              </span>
+            </span>
+          </span>
+          <sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ false }}">
+            <span style="{{ c.noteStyle }}"><sc-if value="{{ c.noteWait }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1.5px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if><span>{{ c.note }}</span></span>
+          </sc-if>
+        </a>
+        <sc-if value="{{ c.canReact }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line)">
+            <sc-if value="{{ joined }}" hint-placeholder-val="{{ true }}">
+              <button class="pick react" aria-pressed="{{ c.liked }}" onClick="{{ c.like }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5.5a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.2 20H7"></path></svg>가고 싶어요 {{ c.likeCount }}</button>
+              <button class="pick react" aria-pressed="{{ c.open }}" aria-expanded="{{ c.open }}" onClick="{{ c.toggleOpen }}">못 가요</button>
+            </sc-if>
+            <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ false }}">
+              <a href="V3-2-Board-Anchor.dc.html" class="pick" style="text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5.5a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.2 20H7"></path></svg>가고 싶어요 {{ c.likeCount }}</a>
+              <a href="V3-2-Board-Anchor.dc.html" class="pick" style="text-decoration: none">못 가요</a>
+            </sc-if>
+            <span style="flex: 1; min-width: 0; text-align: right; font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.likeNames }}</span>
+          </div>
+          <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
+              <span class="cap" style="color: var(--ink); font-weight: 700">어떤 점이 어려워요?</span>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                <sc-for list="{{ c.reasons }}" as="r" hint-placeholder-count="5"><button class="pick" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
+              </div>
+              <sc-if value="{{ c.custom }}" hint-placeholder-val="{{ false }}">
+                <div class="field" style="height: 44px"><input aria-label="직접 입력" maxlength="18" value="{{ c.customText }}" onChange="{{ c.onCustom }}" placeholder="18자 이내로 적어 주세요"><span class="cap" style="flex-shrink: 0">{{ c.customLen }}/18</span></div>
+              </sc-if>
+              <span class="cap">{{ c.vetoHint }}</span>
+            </div>
+          </sc-if>
+        </sc-if>
+      </div>
+    </sc-for>
+  </main>
+
+  <nav style="position: absolute; top: 0; left: 0; right: 0; height: 64px; padding: 10px 16px 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
+    <a href="V3-1-Create.dc.html" class="circ glass" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <span class="glass" style="height: 36px; padding: 0 14px; border-radius: 18px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>예약 확정 (목) 오후 6:00까지</span>
+    <span class="circ glass" aria-label="공유"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></span>
+  </nav>
+
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(to top, var(--bg) 64%, rgba(245,246,248,0))">
+    <sc-if value="{{ stC }}" hint-placeholder-val="{{ false }}">
+      <span role="status" style="width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 16px; background: var(--ok-tint); color: var(--ok-text); font-size: 13px; line-height: 18px; font-weight: 700; text-align: center">{{ quorumText }}</span>
+      <a href="V3-6-Quorum.dc.html" class="cta">바로 예약 제안하기</a>
+    </sc-if>
+    <sc-if value="{{ stA }}" hint-placeholder-val="{{ true }}">
+      <a href="V3-2-Board-Anchor.dc.html" class="cta">내 출발지·조건 입력하고 투표하기</a>
+      <span class="cap">30초면 끝나요. 입력하면 바로 투표할 수 있어요.</span>
+    </sc-if>
+    <sc-if value="{{ stWait }}" hint-placeholder-val="{{ false }}">
+      <a href="{{ addHref }}" class="cta">+ 후보 더 추가하기</a>
+      <span class="cap">카드에서 가고 싶어요 또는 못 가요를 눌러 주세요.</span>
+    </sc-if>
+    <sc-if value="{{ stB }}" hint-placeholder-val="{{ false }}">
+      <a href="{{ addHref }}" class="cta">+ 후보 더 추가하기</a>
+      <span class="cap">{{ footCap }}</span>
+    </sc-if>
+  </footer>
+  <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}">
+    <div role="status" aria-live="polite" style="position: absolute; left: 16px; right: 16px; bottom: 148px; display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 16px; background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow-cta)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5 9-10"></path></svg>
+      <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 700">모임 링크를 복사했어요</span>
+        <span style="font-size: 12px; line-height: 17px; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">카톡이나 문자에 붙여 넣어 보내 주세요 · {{ shareUrl }}</span>
+      </span>
+    </div>
+  </sc-if>
+  <sc-if value="{{ prefOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closePref }}" style="position: absolute; inset: 0; background: rgba(17,19,24,0.36)"></div>
+    <section role="dialog" aria-modal="true" aria-labelledby="v32-pref-t" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 700px; padding: 10px 16px 0; box-sizing: border-box; border-radius: 28px 28px 0 0; background: var(--surface); display: flex; flex-direction: column; gap: 16px">
+      <span style="align-self: center; width: 36px; height: 5px; flex-shrink: 0; border-radius: 3px; background: var(--line-strong)"></span>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 id="v32-pref-t" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">맞춤 추천받기</h2>
+        <span class="cap" style="font-size: 13px; line-height: 18px">고른 조건으로 지금 후보를 다시 맞춰요. 언제든 바꿀 수 있어요.</span>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 20px; padding-bottom: 4px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span class="lbl">음식 취향</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{ prefCuisines }}" as="o" hint-placeholder-count="5"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.toggle }}" style="height: 44px; padding: 0 16px; font-size: 14px">{{ o.label }}</button></sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span class="lbl">1인 예산</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{ prefBudgets }}" as="o" hint-placeholder-count="4"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="height: 44px; padding: 0 16px; font-size: 14px">{{ o.label }}</button></sc-for>
+          </div>
+          <span class="cap">예산은 누구 것인지 보이지 않아요. “예산 초과 1명”처럼만 표시돼요.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span class="lbl">원하는 분위기</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{ prefMoods }}" as="o" hint-placeholder-count="5"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.toggle }}" style="height: 44px; padding: 0 16px; font-size: 14px">{{ o.label }}</button></sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="flex-shrink: 0; margin: 0 -16px; padding: 12px 16px 26px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <sc-if value="{{ prefHasAny }}" hint-placeholder-val="{{ false }}">
+          <button class="cta" onClick="{{ applyPref }}">{{ prefCtaLabel }}</button>
+        </sc-if>
+        <sc-if value="{{ prefNone }}" hint-placeholder-val="{{ true }}">
+          <button class="cta" aria-disabled="true">맞춤 조건으로 다시 추천받기</button>
+          <span class="cap">맞춤 조건을 하나 이상 고르면 다시 추천받을 수 있어요.</span>
+        </sc-if>
+      </div>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["1명 기준","3명 기준"],"default":"1명 기준","section":"시연 상태"},"prefFromCreate":{"editor":"enum","options":["안 골랐어요","골랐어요"],"default":"안 골랐어요","section":"시연 상태"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { refreshed: false, area: 'auto', copied: false, prefOpen: false, prefApplied: false, pCuisine: [], pBudget: null, pMood: [] }; }
+  copyLink() {
+    const url = 'https://moim.daum.net/r/seongsu-1204';
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {}); } catch (e) {}
+    this.setState({ copied: true });
+    clearTimeout(this._copyT);
+    this._copyT = setTimeout(() => this.setState({ copied: false }), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._copyT); }
+  componentDidUpdate(prev) { if (prev.stage !== this.props.stage) this.setState({ refreshed: false }); }
+  react(cards, n, viewer, joined) {
+    const st = this.state.rx || {}; const vt = this.state.vt || {}; const op = this.state.op || {}; const ct = this.state.ct || {};
+    const REASONS = ['최근에 가봤어요', '금요일엔 웨이팅이 길어요', '이동 동선이 조금 애매해요', '대화하기엔 시끄러울 것 같아요', '직접 입력'];
+    let voted = false;
+    const rows = cards.map((c) => {
+      const base = c.likes && c.likes !== '0' ? c.likes.split(', ') : [];
+      const mine = st[c.name];
+      const liked = joined && (mine ? mine === 'like' : base.includes(viewer));
+      const names = base.filter((x) => x !== viewer).concat(liked ? [viewer] : []);
+      const myWhy = vt[c.name] === '직접 입력' ? (ct[c.name] || '').trim() : vt[c.name];
+      const vetoes = (c.vetoes || []).concat(joined && myWhy ? [{ by: viewer, why: myWhy, me: true }] : []);
+      if (liked || (joined && myWhy)) voted = true;
+      return { c, names, liked, vetoes, myWhy };
+    });
+    const ok = rows.filter((r) => !r.c.blocked && r.vetoes.length === 0).sort((a, b) => b.names.length - a.names.length);
+    const vetoed = rows.filter((r) => !r.c.blocked && r.vetoes.length > 0);
+    const blocked = rows.filter((r) => r.c.blocked);
+    const top = ok.length && ok[0].names.length > 0 ? ok[0] : null;
+    const quorum = top && n >= 2 && top.names.length > n / 2 ? { name: top.c.name, k: top.names.length } : null;
+    const out = ok.concat(vetoed, blocked).map((r) => {
+      const c = r.c; const isVeto = r.vetoes.length > 0;
+      const v0 = r.vetoes[r.vetoes.length - 1];
+      const setOpen = (v) => this.setState({ op: Object.assign({}, op, { [c.name]: v }) });
+      return Object.assign({}, c, {
+        canReact: !c.blocked, liked: r.liked, open: !!op[c.name], ariaOpen: c.name + ' 자세히 보기',
+        likeCount: r.names.length, likeNames: r.names.join(', '),
+        isTop: top === r, showTag: top !== r && !isVeto, vetoed: isVeto,
+        vetoText: isVeto ? (v0.me ? '내가 어렵다고 했어요' : v0.by + '님이 어렵다고 했어요') + ' · “' + v0.why + '”' + (r.vetoes.length > 1 ? ' 외 ' + (r.vetoes.length - 1) + '명' : '') : '',
+        cardStyle: c.cardStyle.replace('background: var(--surface); border: 1px solid var(--line)', isVeto ? 'background: var(--disabled-surface); border: 1px solid var(--disabled-line); color: var(--text-secondary)' : top === r ? 'background: var(--surface); border: 1px solid var(--line)' : 'background: var(--surface); border: 1px solid var(--line)'),
+        nameStyle: isVeto ? 'font-size: 15px; font-weight: 700; color: var(--text-secondary)' : c.nameStyle,
+        like: () => this.setState({ rx: Object.assign({}, st, { [c.name]: r.liked ? 'none' : 'like' }) }),
+        toggleOpen: () => setOpen(!op[c.name]),
+        reasons: REASONS.map((label) => ({ label: label === '직접 입력' ? '+ 직접 입력' : label, on: vt[c.name] === label, pick: () => this.setState({ vt: Object.assign({}, vt, { [c.name]: vt[c.name] === label ? null : label }), rx: Object.assign({}, st, { [c.name]: 'none' }) }) })),
+        custom: vt[c.name] === '직접 입력', customText: ct[c.name] || '', customLen: (ct[c.name] || '').length,
+        onCustom: (e) => this.setState({ ct: Object.assign({}, ct, { [c.name]: e.target.value.slice(0, 18) }) }),
+        vetoHint: r.myWhy ? '카드에 내 이름과 이유가 보여요. 칩을 다시 누르면 취소돼요.' : '하나만 누르면 바로 반영돼요. 이름과 이유가 카드에 함께 보여요.'
+      });
+    });
+    return { cards: out, quorum, voted, okCount: ok.length };
+  }
+  renderVals() {
+    const shift = (this.props.stage ?? '1명 기준') === '3명 기준';
+    const { refreshed, area } = this.state;
+    const ok = (l) => ({ label: '✓ ' + l, style: 'background: var(--ok-tint); color: var(--ok-text)' });
+    const ask = (l) => ({ label: '? ' + l, style: 'background: var(--wait-tint); color: var(--wait-text)' });
+    const C = 'display: block; padding: 14px; border-radius: 22px; text-decoration: none; color: var(--ink); ';
+    const IMG = {"성수 하루": "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%236B4A33%22/%3E%3Cg opacity=%22.18%22 stroke=%22%23000%22%3E%3Cpath d=%22M0 20h96M0 44h96M0 68h96%22/%3E%3C/g%3E%3Crect x=%2210%22 y=%2212%22 width=%2276%22 height=%2272%22 rx=%2210%22 fill=%22%238A6446%22/%3E%3Ccircle cx=%2232%22 cy=%2258%22 r=%2215%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2232%22 cy=%2258%22 r=%2211%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%2229%22 cy=%2255%22 r=%221.4%22 fill=%22%23E9E2D3%22/%3E%3Ccircle cx=%2235%22 cy=%2260%22 r=%221.4%22 fill=%22%23E9E2D3%22/%3E%3Ccircle cx=%2262%22 cy=%2258%22 r=%2215%22 fill=%22%233B2A22%22/%3E%3Ccircle cx=%2262%22 cy=%2258%22 r=%2211%22 fill=%22%23C9472E%22/%3E%3Ccircle cx=%2258%22 cy=%2255%22 r=%223%22 fill=%22%23F2E3C6%22/%3E%3Ccircle cx=%2266%22 cy=%2261%22 r=%222.5%22 fill=%22%235F8F3E%22/%3E%3Ccircle cx=%2264%22 cy=%2253%22 r=%222%22 fill=%22%23E8B04A%22/%3E%3Ccircle cx=%2224%22 cy=%2227%22 r=%227%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2224%22 cy=%2227%22 r=%224.5%22 fill=%22%23D2412F%22/%3E%3Ccircle cx=%2244%22 cy=%2225%22 r=%227%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2244%22 cy=%2225%22 r=%224.5%22 fill=%22%236E9C47%22/%3E%3Ccircle cx=%2264%22 cy=%2227%22 r=%227%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2264%22 cy=%2227%22 r=%224.5%22 fill=%22%23F0C24B%22/%3E%3Crect x=%2276%22 y=%2220%22 width=%222.4%22 height=%2256%22 rx=%221.2%22 fill=%22%23B8B2A7%22 transform=%22rotate(8 77 48)%22/%3E%3Crect x=%2281%22 y=%2220%22 width=%222.4%22 height=%2256%22 rx=%221.2%22 fill=%22%23B8B2A7%22 transform=%22rotate(8 82 48)%22/%3E%3C/svg%3E')", "뚝섬 소반": "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%232F3A4A%22/%3E%3Ccircle cx=%2248%22 cy=%2252%22 r=%2238%22 fill=%22%237A5A3C%22/%3E%3Ccircle cx=%2248%22 cy=%2252%22 r=%2234%22 fill=%22%238C6A49%22/%3E%3Ccircle cx=%2248%22 cy=%2250%22 r=%2227%22 fill=%22%232B2B2E%22/%3E%3Ccircle cx=%2248%22 cy=%2250%22 r=%2223%22 fill=%22%23F4EFE6%22/%3E%3Cpath d=%22M48 50L48 27A23 23 0 0 1 68 39z%22 fill=%22%23E36B2C%22/%3E%3Cpath d=%22M48 50L68 39A23 23 0 0 1 66 64z%22 fill=%22%235F8F3E%22/%3E%3Cpath d=%22M48 50L66 64A23 23 0 0 1 45 73z%22 fill=%22%237B4A2A%22/%3E%3Cpath d=%22M48 50L45 73A23 23 0 0 1 27 60z%22 fill=%22%23E8D7A8%22/%3E%3Cpath d=%22M48 50L27 60A23 23 0 0 1 30 34z%22 fill=%22%238FBF5A%22/%3E%3Cpath d=%22M48 50L30 34A23 23 0 0 1 48 27z%22 fill=%22%23B0342C%22/%3E%3Ccircle cx=%2248%22 cy=%2250%22 r=%227%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%2248%22 cy=%2250%22 r=%223.6%22 fill=%22%23F2B632%22/%3E%3C/svg%3E')", "서울숲 테이블": "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%23E9DFCF%22/%3E%3Cpath d=%22M0 0h96v96H0z%22 fill=%22none%22/%3E%3Cg stroke=%22%23D6C8B2%22 stroke-width=%222%22%3E%3Cpath d=%22M0 12h96M0 36h96M0 60h96M0 84h96M12 0v96M36 0v96M60 0v96M84 0v96%22/%3E%3C/g%3E%3Ccircle cx=%2246%22 cy=%2250%22 r=%2232%22 fill=%22%23FFFFFF%22/%3E%3Ccircle cx=%2246%22 cy=%2250%22 r=%2225%22 fill=%22%23F6F2EA%22/%3E%3Cg fill=%22none%22 stroke=%22%23E7B54A%22 stroke-width=%223%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M32 50c4-8 12-8 14 0s10 8 14 0%22/%3E%3Cpath d=%22M33 56c4-6 11-6 13 0s10 6 13 0%22/%3E%3Cpath d=%22M35 44c4-6 10-6 12 0s9 6 12 0%22/%3E%3C/g%3E%3Ccircle cx=%2240%22 cy=%2248%22 r=%223%22 fill=%22%23C9472E%22/%3E%3Ccircle cx=%2254%22 cy=%2255%22 r=%223%22 fill=%22%23C9472E%22/%3E%3Cpath d=%22M48 42c3-3 7-2 8 1-3 1-6 1-8-1z%22 fill=%22%234E8A3A%22/%3E%3Crect x=%2284%22 y=%2222%22 width=%223%22 height=%2254%22 rx=%221.5%22 fill=%22%239AA0A8%22/%3E%3Crect x=%226%22 y=%2222%22 width=%223%22 height=%2254%22 rx=%221.5%22 fill=%22%239AA0A8%22/%3E%3Cpath d=%22M5 22h5v12H5z%22 fill=%22%239AA0A8%22/%3E%3C/svg%3E')", "다이닝 온": "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%2325262B%22/%3E%3Crect x=%228%22 y=%2226%22 width=%2280%22 height=%2244%22 rx=%2212%22 fill=%22%233B3C42%22/%3E%3Crect x=%2212%22 y=%2230%22 width=%2272%22 height=%2236%22 rx=%2210%22 fill=%22%23F1ECE3%22/%3E%3Cpath d=%22M22 48c8-12 30-14 44-6l8-6v24l-8-6c-14 8-36 6-44-6z%22 fill=%22%23C88A3E%22/%3E%3Cpath d=%22M28 48c8-8 26-9 36-4%22 stroke=%22%239A6528%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M32 52c8 4 22 4 30 0%22 stroke=%22%239A6528%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3Ccircle cx=%2228%22 cy=%2246%22 r=%222%22 fill=%22%232A1E14%22/%3E%3Cg stroke=%22%23B9732F%22 stroke-width=%221.2%22%3E%3Cpath d=%22M40 41v14M46 40v16M52 40v16M58 41v14%22/%3E%3C/g%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%229%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%226%22 fill=%22%23D9C28A%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%227%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%224.5%22 fill=%22%236E9C47%22/%3E%3C/svg%3E')", "을지 스시": "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%232E333B%22/%3E%3Crect x=%228%22 y=%2228%22 width=%2280%22 height=%2244%22 rx=%226%22 fill=%22%23C79A63%22/%3E%3Crect x=%228%22 y=%2264%22 width=%2280%22 height=%228%22 rx=%223%22 fill=%22%23A97F4C%22/%3E%3Cg%3E%3Cellipse cx=%2226%22 cy=%2250%22 rx=%2211%22 ry=%227%22 fill=%22%23FBF8F1%22/%3E%3Cpath d=%22M15 47c3-6 19-6 22 0-4 3-18 3-22 0z%22 fill=%22%23F08A4B%22/%3E%3Cpath d=%22M19 45l3 4M25 44l3 4M31 45l2 3%22 stroke=%22%23FBD0B0%22 stroke-width=%221.2%22/%3E%3C/g%3E%3Cg%3E%3Cellipse cx=%2250%22 cy=%2250%22 rx=%2211%22 ry=%227%22 fill=%22%23FBF8F1%22/%3E%3Cpath d=%22M39 47c3-6 19-6 22 0-4 3-18 3-22 0z%22 fill=%22%23C2283B%22/%3E%3C/g%3E%3Cg%3E%3Cellipse cx=%2272%22 cy=%2250%22 rx=%2210%22 ry=%227%22 fill=%22%23FBF8F1%22/%3E%3Cpath d=%22M62 47c3-6 17-6 20 0-4 3-16 3-20 0z%22 fill=%22%23F3D9A0%22/%3E%3Crect x=%2262%22 y=%2248%22 width=%2220%22 height=%223%22 fill=%22%231E2A22%22/%3E%3C/g%3E%3Ccircle cx=%2279%22 cy=%2234%22 r=%224%22 fill=%22%238DB34A%22/%3E%3Cpath d=%22M14 34c4-3 9-3 12 0-4 2-8 2-12 0z%22 fill=%22%23F2B6B8%22/%3E%3C/svg%3E')", "을지로 미팅룸": "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%234C5D50%22/%3E%3Crect x=%2210%22 y=%2216%22 width=%2276%22 height=%2264%22 rx=%2210%22 fill=%22%236E5A44%22/%3E%3Crect x=%2214%22 y=%2220%22 width=%2268%22 height=%2256%22 rx=%228%22 fill=%22%23F1ECE3%22/%3E%3Cg%3E%3Cpath d=%22M20 30c10-6 22-2 22 8-8 4-18 2-22-8z%22 fill=%22%236FA34A%22/%3E%3Cpath d=%22M22 58c10-6 22-2 22 8-8 4-18 2-22-8z%22 fill=%22%237DB255%22/%3E%3C/g%3E%3Cg%3E%3Crect x=%2244%22 y=%2226%22 width=%2230%22 height=%229%22 rx=%222%22 fill=%22%23F3D6C6%22/%3E%3Crect x=%2244%22 y=%2226%22 width=%2230%22 height=%223%22 rx=%221.5%22 fill=%22%23FFFFFF%22/%3E%3Crect x=%2244%22 y=%2237%22 width=%2230%22 height=%229%22 rx=%222%22 fill=%22%23EEC8B4%22/%3E%3Crect x=%2244%22 y=%2237%22 width=%2230%22 height=%223%22 rx=%221.5%22 fill=%22%23FFFFFF%22/%3E%3Crect x=%2244%22 y=%2248%22 width=%2230%22 height=%229%22 rx=%222%22 fill=%22%23F3D6C6%22/%3E%3Crect x=%2244%22 y=%2248%22 width=%2230%22 height=%223%22 rx=%221.5%22 fill=%22%23FFFFFF%22/%3E%3Crect x=%2244%22 y=%2226%22 width=%222.5%22 height=%2231%22 fill=%22%238A5A3E%22/%3E%3C/g%3E%3Cpath d=%22M46 62c6-3 22-3 26 0v8c-6 3-20 3-26 0z%22 fill=%22%23C9472E%22/%3E%3Cpath d=%22M50 64c4-1 14-1 18 0%22 stroke=%22%23E7735A%22 stroke-width=%221.5%22 fill=%22none%22/%3E%3C/svg%3E')", "을지로 노포집": "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%232A2522%22/%3E%3Ccircle cx=%2248%22 cy=%2250%22 r=%2236%22 fill=%22%234A4440%22/%3E%3Ccircle cx=%2248%22 cy=%2250%22 r=%2231%22 fill=%22%231C1917%22/%3E%3Cg stroke=%22%236B635D%22 stroke-width=%222%22%3E%3Cpath d=%22M20 38h56M18 46h60M18 54h60M20 62h56%22/%3E%3C/g%3E%3Cg fill=%22%23B5523B%22%3E%3Crect x=%2227%22 y=%2236%22 width=%2220%22 height=%229%22 rx=%223%22 transform=%22rotate(-12 37 40)%22/%3E%3Crect x=%2250%22 y=%2244%22 width=%2222%22 height=%229%22 rx=%223%22 transform=%22rotate(10 61 48)%22/%3E%3Crect x=%2230%22 y=%2254%22 width=%2220%22 height=%229%22 rx=%223%22 transform=%22rotate(6 40 58)%22/%3E%3C/g%3E%3Cg stroke=%22%237A2F22%22 stroke-width=%221.5%22%3E%3Cpath d=%22M30 39l14-3M53 47l16 3M33 57l14 2%22/%3E%3C/g%3E%3Ccircle cx=%2266%22 cy=%2262%22 r=%224%22 fill=%22%23E8C15A%22/%3E%3Ccircle cx=%2258%22 cy=%2232%22 r=%223.5%22 fill=%22%236E9C47%22/%3E%3Cpath d=%22M8 88c6-6 14-6 20 0%22 stroke=%22%237A706A%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E')"};
+    const card = (o) => Object.assign({
+      cardStyle: C + (o.blocked ? 'background: var(--disabled-surface); border: 1px solid var(--disabled-line)' : 'background: var(--surface); border: 1px solid var(--line)'),
+      thumbStyle: 'width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px; background: ' + (IMG[o.name] ? IMG[o.name] + ' center / cover no-repeat, ' : '') + o.thumb + (o.blocked ? '; filter: grayscale(1); opacity: .6' : ''),
+      nameStyle: 'font-size: 15px; font-weight: 700; color: ' + (o.blocked ? 'var(--disabled-text)' : 'var(--ink)'),
+      tagStyle: 'flex-shrink: 0; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--surface-sunken); color: var(--text-secondary)',
+      hasNote: !!o.note,
+      noteWait: o.noteKind === 'wait',
+      noteStyle: 'display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; padding: 8px 12px; border-radius: 10px; font-size: 12px; line-height: 17px; ' + (o.noteKind === 'wait' ? 'background: var(--surface-sunken); color: var(--wait-text); font-weight: 500' : 'background: var(--surface); color: var(--text-secondary)')
+    }, o);
+    const ANCHOR = [
+      card({ name: '성수 하루', tag: '임시 추천', meta: '한식 · 1인 3.2만원 · 성수역 3분 · 조용해요', thumb: '#DCE9DF', chips: [ok('조용해요'), ok('룸 있음')], likes: '0', nope: '못 가요 0' }),
+      card({ name: '뚝섬 소반', tag: '임시 추천', meta: '한식 · 1인 2.8만원 · 뚝섬역 2분 · 새우 비빔밥', thumb: '#DDE3EE', chips: [ok('조용해요')], likes: '0', nope: '못 가요 0' }),
+      card({ name: '서울숲 테이블', tag: '임시 추천', meta: '양식 · 1인 3.5만원 · 서울숲역 4분', thumb: '#EFE3CF', chips: [ok('대화하기 좋아요')], likes: '0', nope: '못 가요 0' })
+    ];
+    const kept = card({ name: '성수 하루', tag: '찜해 둔 곳', meta: '한식 · 1인 3.2만원 · 성수역 3분', thumb: '#DCE9DF', chips: [ok('조용해요'), ok('갑각류 제외 가능'), { label: '예산 초과 1명', style: 'background: var(--surface-sunken); color: var(--text-secondary)' }], note: '홍대입구에서 48분 걸려요. 평균보다 20분 멀어요.', noteKind: 'wait', likes: '수아', nope: '못 가요 0' });
+    const OLD_AUTO = [
+      card({ name: '뚝섬 소반', tag: '임시 추천', meta: '한식 · 1인 2.8만원 · 뚝섬역 2분 · 새우 비빔밥', thumb: '#DDE3EE', chips: [ok('조용해요')], blocked: true, note: '새 조건(갑각류 제외)을 지키지 못해요. 새 추천을 보면 목록에서 빠져요.', likes: '0', nope: '못 가요 0' })
+    ];
+    const NEW = [
+      card({ name: '다이닝 온', tag: '새 추천', meta: '한식 · 1인 3.0만원 · 을지로3가역 2분', thumb: '#EBDAD6', chips: [ok('주차 4대'), ok('갑각류 제외 가능')], note: '3명이 평균 28분 걸리고, 서로 9분 차이예요.', noteKind: '', likes: '0', nope: '못 가요 0' }),
+      card({ name: '을지 스시', tag: '새 추천', meta: '일식 · 1인 4.5만원 · 을지로입구역 3분', thumb: '#EFE3CF', chips: [ok('주차 2대'), ok('갑각류 제외 코스')], note: '예산을 넘는 사람이 1명 있어요. 누구인지는 표시하지 않아요.', noteKind: 'wait', likes: '0', vetoes: [{ by: '서준', why: '최근에 가봤어요' }], nope: '못 가요 0' })
+    ];
+    const cards = !shift ? ANCHOR : refreshed ? NEW.concat([kept]) : [kept].concat(OLD_AUTO);
+    const MEM = [['수', 'var(--member-1)'], ['지', 'var(--member-2)'], ['서', 'var(--member-3)'], ['하', 'var(--member-4)'], ['도', 'var(--member-5)']];
+    const n = shift ? 3 : 1;
+    const members = MEM.slice(0, n).concat([['+', '']]).map(([init, c], i) => ({ init, cls: i < n ? 'av' : 'av wait', style: (i ? 'margin-left: -6px; ' : '') + (i < n ? 'background: ' + c : '') }));
+    const AREAS = [['auto', '자동', '중간 지점'], ['euljiro', '을지로3가', '편차 9분'], ['yongsan', '신용산', '편차 11분']];
+    const viewer = '수아';
+    const joined = true;
+    const R = this.react(cards, n, viewer, joined);
+    return {
+      joined, notJoined: !joined, addHref: 'V3-7-AddSheet.dc.html',
+      copied: this.state.copied, copyLink: () => this.copyLink(), shareUrl: 'moim.daum.net/r/seongsu-1204',
+      copyLabel: this.state.copied ? '복사했어요' : '모임 링크 복사',
+      ...(() => {
+        const { prefOpen, prefApplied, pCuisine, pBudget, pMood } = this.state;
+        const chose = (this.props.prefFromCreate ?? '안 골랐어요') === '골랐어요';
+        const tog = (key, arr, label) => () => this.setState({ [key]: arr.includes(label) ? arr.filter((x) => x !== label) : arr.concat([label]) });
+        const cnt = pCuisine.length + (pBudget ? 1 : 0) + pMood.length;
+        return {
+          showPrefNudge: !chose && !prefApplied, prefApplied: !chose && prefApplied,
+          prefAppliedText: '맞춤 조건 ' + cnt + '개 반영',
+          prefOpen, openPref: () => this.setState({ prefOpen: true }), closePref: () => this.setState({ prefOpen: false }),
+          prefCuisines: ['한식', '일식', '양식', '중식', '상관없어요'].map((label) => ({ label, on: pCuisine.includes(label), toggle: tog('pCuisine', pCuisine, label) })),
+          prefBudgets: ['2만원 이하', '3만원 이하', '5만원 이하', '상관없어요'].map((label) => ({ label, on: pBudget === label, pick: () => this.setState({ pBudget: pBudget === label ? null : label }) })),
+          prefMoods: ['조용히 대화하기 좋은', '프라이빗 룸', '가성비·캐주얼', '기념일·분위기 좋은', '단체석·넓은 테이블'].map((label) => ({ label, on: pMood.includes(label), toggle: tog('pMood', pMood, label) })),
+          prefHasAny: cnt > 0, prefNone: cnt === 0, prefCtaLabel: '맞춤 조건 ' + cnt + '개로 다시 추천받기',
+          applyPref: () => this.setState({ prefOpen: false, prefApplied: true })
+        };
+      })(), chipCopyLabel: this.state.copied ? '복사됨' : '링크 복사',
+      stC: !!R.quorum, stA: !R.quorum && !joined, stWait: !R.quorum && joined && !R.voted, stB: !R.quorum && joined && R.voted,
+      quorumText: R.quorum ? R.quorum.name + '에 ' + n + '명 중 ' + R.quorum.k + '명이 동의했어요. 못 가요는 없어요.' : '',
+      showNudge: shift && R.okCount <= 2,
+      footCap: !shift ? '“성수역 기준으로 먼저 찾아봤어. 너희 출발지도 찍어줘!”' : '사람이 많을수록 모두에게 맞는 곳을 찾기 쉬워요.',
+      isAnchor: !shift, isShift: shift,
+      pillTitle: shift ? '3명 기준 중간 지점은 을지로, 신용산 인근이에요.' : '1명 기준으로 성수역 인근을 먼저 찾아봤어요.',
+      pillSub: shift ? '방금 서준의 출발지를 반영했어요. 평균 이동 시간은 28분이에요.' : '친구 출발지가 들어오면 중간 지점으로 다시 맞춰요.',
+      pillStyle: 'display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 16px; background: ' + (shift ? 'var(--ink-subtle)' : 'var(--surface-sunken)'),
+      dotStyle: 'width: 8px; height: 8px; flex-shrink: 0; border-radius: 4px; background: ' + (shift ? 'var(--ok-solid)' : 'var(--wait-solid)'),
+      members,
+      memberText: shift ? '3명이 참여했어요. 링크로 언제든 더 들어올 수 있어요.' : '아직 나만 참여했어요. 친구들이 들어오면 바로 반영돼요.',
+      areas: AREAS.map(([k, label, sub]) => ({ label, sub, on: area === k, pick: () => this.setState({ area: k, refreshed: true }), subStyle: 'font-size: 11px; font-weight: 500; opacity: .7' })),
+      showRefresh: shift && !refreshed,
+      refresh: () => this.setState({ refreshed: true }),
+      listLabel: !shift ? '1명 기준 후보 3곳' : refreshed ? '3명 기준 후보 3곳' : '이전 기준 후보 2곳',
+      cards: R.cards
+    };
+  }
+}
+</script>
+</body>
+</html>

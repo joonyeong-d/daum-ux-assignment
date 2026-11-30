@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V3-6 예약 제안 (정족수)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/daum-moim/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+.cta{transition:background-color .15s ease,box-shadow .15s ease}
+.cta:hover{background:var(--ink-hover);color:var(--on-ink)}
+.cta:active{background:var(--ink-pressed);color:var(--on-ink)}
+.glass{background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);backdrop-filter:blur(var(--blur-glass)) saturate(180%);border:1px solid var(--glass-edge);box-shadow:var(--shadow-glass)}
+.circ{width:44px;height:44px;border-radius:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer;padding:0}
+.cta{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);box-sizing:border-box;border-radius:var(--radius-pill);border:0;background:var(--ink);color:var(--on-ink);font:700 16px var(--font-sans);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:var(--shadow-cta);cursor:pointer}
+.sub{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);border-radius:var(--radius-pill);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 16px var(--font-sans);color:var(--ink);text-decoration:none;cursor:pointer}
+.cap{font-size:12px;line-height:17px;color:var(--text-secondary)}
+.lbl{font-size:13px;font-weight:500;color:var(--text-secondary)}
+.h1{margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-0.02em}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.pick{height:34px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--text-secondary);box-sizing:border-box;font:500 13px var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.pick[aria-pressed="true"]{background:var(--ink-subtle);border-color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--ink);color:var(--ink);font-weight:700}
+.pick[aria-pressed="true"]:not(.react)::before{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat}
+.sub.soft{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
+.sub.soft:hover{background:var(--surface-sunken)}
+.cta:focus-visible,.sub:focus-visible,.pick:focus-visible,.circ:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cta[aria-disabled="true"]{background:var(--disabled-surface);color:var(--disabled-text);box-shadow:none;cursor:not-allowed}
+.sub.glass:hover{background:var(--surface)}
+.av{width:24px;height:24px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--on-ink);border:2px solid var(--surface)}
+.av.wait{background:var(--surface);color:var(--text-tertiary);border:1.5px dashed var(--line-strong)}
+.field{display:flex;align-items:center;gap:8px;height:50px;box-sizing:border-box;padding:0 16px;border-radius:25px;background:var(--surface);border:1px solid var(--line-strong)}
+.field input{flex:1;min-width:0;border:0;padding:0;background:none;font:500 15px var(--font-sans);color:var(--ink)}
+.lock{display:flex;gap:6px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--must-tint);color:var(--must-text);font-size:12px;line-height:17px;font-weight:500}
+
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); color: var(--ink); letter-spacing: -0.01em">
+  <main style="position: absolute; inset: 0; padding: 72px 16px 170px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="align-self: flex-start; display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 14px; background: var(--ok-tint); color: var(--ok-text); font-size: 12px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>꼭 지킬 조건을 모두 통과했어요</span>
+      <h1 class="h1" style="white-space: pre-line">{{ title }}</h1>
+      <span class="cap">방을 만든 내가 예약을 맡아요.</span>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1.5px solid var(--line-strong)">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%2325262B%22/%3E%3Crect x=%228%22 y=%2226%22 width=%2280%22 height=%2244%22 rx=%2212%22 fill=%22%233B3C42%22/%3E%3Crect x=%2212%22 y=%2230%22 width=%2272%22 height=%2236%22 rx=%2210%22 fill=%22%23F1ECE3%22/%3E%3Cpath d=%22M22 48c8-12 30-14 44-6l8-6v24l-8-6c-14 8-36 6-44-6z%22 fill=%22%23C88A3E%22/%3E%3Cpath d=%22M28 48c8-8 26-9 36-4%22 stroke=%22%239A6528%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M32 52c8 4 22 4 30 0%22 stroke=%22%239A6528%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3Ccircle cx=%2228%22 cy=%2246%22 r=%222%22 fill=%22%232A1E14%22/%3E%3Cg stroke=%22%23B9732F%22 stroke-width=%221.2%22%3E%3Cpath d=%22M40 41v14M46 40v16M52 40v16M58 41v14%22/%3E%3C/g%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%229%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%226%22 fill=%22%23D9C28A%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%227%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%224.5%22 fill=%22%236E9C47%22/%3E%3C/svg%3E') center / cover no-repeat, #25262B"></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 16px; font-weight: 700">다이닝 온</span>
+          <span class="cap">12월 4일 (금) 오후 7:00 · 4명 · 룸</span>
+        </span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{ people }}" as="p" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+            <span class="{{ p.cls }}" style="{{ p.avStyle }}">{{ p.init }}</span>
+            <span style="flex: 1; font-weight: 500">{{ p.name }}</span>
+            <span style="{{ p.stStyle }}">{{ p.status }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 16px; background: var(--wait-tint); color: var(--wait-text); font-size: 12px; line-height: 18px">
+        <span style="font-weight: 700">아직 반응하지 않은 하은에게 마지막으로 물어봤어요.</span>
+        <span>“꼭 지켜야 하는 조건이 있으면 지금 알려줘.” 오후 9:00까지 답이 없으면 제약 없음으로 보고 예약할 수 있어요.</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 12px 14px; border-radius: 16px; background: var(--surface-sunken); font-size: 12px; line-height: 18px; color: var(--text-secondary)">하은이 답하지 않아 제약 없음으로 계산했어요.</div>
+    </sc-if>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line)">
+      <span style="flex: 1; font-size: 12px; line-height: 18px; color: var(--text-secondary)">예약하면 링크가 닫혀 더 합류할 수 없어요. 아직 링크를 안 연 친구가 있다면 지금 보내 주세요.</span>
+      <span class="pick" style="flex-shrink: 0">링크 보내기</span>
+    </div>
+  </main>
+
+  <nav style="position: absolute; top: 0; left: 0; right: 0; height: 64px; padding: 10px 16px 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
+    <a href="V3-2-Board-Anchor.dc.html" class="circ glass" aria-label="보드로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <span class="glass" style="height: 36px; padding: 0 14px; border-radius: 18px; display: flex; align-items: center; font-size: 13px; font-weight: 500">예약 제안</span>
+    <span style="width: 44px"></span>
+  </nav>
+
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(to top, var(--bg) 70%, rgba(245,246,248,0))">
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+      <a href="V3-10-Status.dc.html" class="cta" style="width: 100%">지금 바로 예약하기</a>
+    </sc-if>
+    <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}">
+      <span class="cta" aria-disabled="true" style="width: 100%; background: var(--disabled-surface); color: var(--disabled-text); box-shadow: none">지금 바로 예약하기</span>
+      <span class="cap">하은의 답을 기다리고 있어요. 1시간 52분 남았어요.</span>
+    </sc-if>
+    <div style="display: flex; gap: 16px">
+      <a href="V3-2-Board-Anchor.dc.html" style="font-size: 13px; font-weight: 500; color: var(--text-secondary); text-decoration: underline">다른 후보 더 보기</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phase":{"editor":"enum","options":["마지막 확인 중","예약 가능"],"default":"예약 가능","section":"시연 상태"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ready = (this.props.phase ?? '예약 가능') === '예약 가능';
+    const P = [['수', '수아', 'var(--member-1)', 'like'], ['지', '지민', 'var(--member-2)', 'like'], ['서', '서준', 'var(--member-3)', 'like'], ['하', '하은', 'var(--member-4)', 'silent']];
+    return {
+      ready, waiting: !ready,
+      title: ready ? '참여한 4명 중 3명이 동의했어요.\n지금 바로 예약할까요?' : '참여한 4명 중 3명이 동의했어요.\n마지막 확인만 남았어요',
+      people: P.map(([init, name, c, s]) => ({
+        init, name, cls: s === 'like' ? 'av' : 'av wait', avStyle: s === 'like' ? 'background: ' + c : '',
+        status: s === 'like' ? '가고 싶어요' : ready ? '응답 없음(제약 없음)' : '확인 요청 보냄',
+        stStyle: 'font-size: 12px; font-weight: 700; color: ' + (s === 'like' ? 'var(--ok-text)' : 'var(--text-secondary)')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V3-1 방 만들기 · 필수/선택 분리</title>
+<meta name="viewport" content="width=390, initial-scale=1, viewport-fit=cover">
+<style>x-dc{display:none}html,body{margin:0;background:#F5F6F8}#dc-root{width:390px;margin:0 auto}</style>
+<script src="./dc.js"></script>
+<link rel="stylesheet" href="ds/daum-moim/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+.cta{transition:background-color .15s ease,box-shadow .15s ease}
+.cta:hover{background:var(--ink-hover);color:var(--on-ink)}
+.cta:active{background:var(--ink-pressed);color:var(--on-ink)}
+.glass{background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);backdrop-filter:blur(var(--blur-glass)) saturate(180%);border:1px solid var(--glass-edge);box-shadow:var(--shadow-glass)}
+.circ{width:44px;height:44px;border-radius:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer;padding:0}
+.cta{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);box-sizing:border-box;border-radius:var(--radius-pill);border:0;background:var(--ink);color:var(--on-ink);font:700 16px var(--font-sans);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:var(--shadow-cta);cursor:pointer}
+.cap{font-size:12px;line-height:17px;color:var(--text-secondary)}
+.lbl{font-size:13px;font-weight:500;color:var(--text-secondary)}
+.h1{margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-0.02em}
+.pick{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text-secondary);box-sizing:border-box;font:500 14px var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0}
+.pick[aria-pressed="true"]{background:var(--ink-subtle);border-color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--ink);color:var(--ink);font-weight:700}
+.pick[aria-pressed="true"]::before{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat}
+.cta:focus-visible,.pick:focus-visible,.circ:focus-visible,.field:focus-visible,.acc:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cta[aria-disabled="true"]{background:var(--disabled-surface);color:var(--disabled-text);box-shadow:none;cursor:not-allowed}
+.field{display:flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding:0 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font:500 15px var(--font-sans);text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.field input{flex:1;min-width:0;border:0;padding:0;background:none;font:500 15px var(--font-sans);color:var(--ink);outline:none}
+.lock{display:flex;gap:6px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--must-tint);color:var(--must-text);font-size:12px;line-height:17px;font-weight:500}
+.q{display:flex;flex-direction:column;gap:8px}
+.qh{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
+.ok{width:18px;height:18px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--on-ink)}
+.todo{width:18px;height:18px;border-radius:9px;flex-shrink:0;box-sizing:border-box;border:1.5px solid var(--line-strong)}
+.err{display:flex;gap:5px;align-items:center;padding-left:4px;font-size:12px;line-height:17px;color:var(--error-text)}
+.acc{width:100%;min-height:68px;padding:14px 16px;box-sizing:border-box;border:0;background:none;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font-family:var(--font-sans);color:var(--ink);border-radius:22px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); color: var(--ink); letter-spacing: -0.01em">
+  <main style="position: absolute; inset: 0; padding: 72px 16px 140px; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 class="h1">언제, 어디서 출발하세요?</h1>
+      
+    </div>
+
+    <section aria-labelledby="v3-req" style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h2 id="v3-req" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 700">꼭 정해야 해요</h2>
+          <span class="cap" style="font-weight: 700; color: var(--ink)">{{ doneCount }} / 4</span>
+        </div>
+        <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+          <sc-for list="{{ segs }}" as="s" hint-placeholder-count="4"><span style="{{ s.style }}"></span></sc-for>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qh"><span class="ok" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>모임 날짜와 시간</div>
+        <div style="display: flex; gap: 8px">
+          <button class="field" onClick="{{ blurOnly }}" style="flex: 1 1 0; min-width: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-secondary); flex-shrink: 0"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>12월 4일 (금)</button>
+          <button class="field" onClick="{{ blurOnly }}" style="flex: 1 1 0; min-width: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-secondary); flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>오후 7:00</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qh">
+          <sc-if value="{{ dFrom }}" hint-placeholder-val="{{ true }}"><span class="ok" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+          <sc-if value="{{ nFrom }}" hint-placeholder-val="{{ false }}"><span class="todo" aria-hidden="true"></span></sc-if>
+          <label for="v3-from">내 출발지</label>
+        </div>
+        <div class="field" style="{{ fromStyle }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+          <input id="v3-from" ref="{{ fromRef }}" value="{{ from }}" onChange="{{ onFrom }}" onFocus="{{ onFocusFrom }}" onBlur="{{ onBlurFrom }}" placeholder="역 이름이나 동네">
+        </div>
+        <sc-if value="{{ errFrom }}" hint-placeholder-val="{{ false }}"><span role="alert" class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>출발지를 입력해 주세요.</span></sc-if>
+        <sc-if value="{{ okFrom }}" hint-placeholder-val="{{ true }}"><span class="cap" style="padding-left: 4px">친구들 출발지가 들어오면 중간 지점으로 다시 맞춰요.</span></sc-if>
+      </div>
+
+      <div class="q">
+        <div class="qh">
+          <sc-if value="{{ dPark }}" hint-placeholder-val="{{ false }}"><span class="ok" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+          <sc-if value="{{ nPark }}" hint-placeholder-val="{{ true }}"><span class="todo" aria-hidden="true"></span></sc-if>
+          <span id="v3-park">주차가 필요한가요?</span>
+        </div>
+        <div role="radiogroup" aria-labelledby="v3-park" style="display: flex; gap: 8px">
+          <sc-for list="{{ parkOpts }}" as="o" hint-placeholder-count="2"><button class="pick" role="radio" aria-checked="{{ o.on }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="flex: 1">{{ o.label }}</button></sc-for>
+        </div>
+        <sc-if value="{{ errPark }}" hint-placeholder-val="{{ false }}"><span role="alert" class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>주차가 필요한지 골라 주세요.</span></sc-if>
+        <sc-if value="{{ parking }}" hint-placeholder-val="{{ false }}">
+          <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>주차가 꼭 지킬 조건이 돼요. 주차가 안 되는 곳은 후보에서 빠져요.</span>
+        </sc-if>
+      </div>
+
+      <div class="q">
+        <div class="qh">
+          <sc-if value="{{ dFood }}" hint-placeholder-val="{{ false }}"><span class="ok" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+          <sc-if value="{{ nFood }}" hint-placeholder-val="{{ true }}"><span class="todo" aria-hidden="true"></span></sc-if>
+          <span>못 먹는 음식</span>
+          <span class="cap" style="font-weight: 500">· 여러 개 선택</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <sc-for list="{{ allergies }}" as="o" hint-placeholder-count="5"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.toggle }}">{{ o.label }}</button></sc-for>
+          <button class="pick" onClick="{{ blurOnly }}">+ 직접 입력</button>
+        </div>
+        <sc-if value="{{ errFood }}" hint-placeholder-val="{{ false }}"><span role="alert" class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>못 먹는 음식을 고르거나 “없어요”를 골라 주세요.</span></sc-if>
+        <sc-if value="{{ hasAllergy }}" hint-placeholder-val="{{ false }}">
+          <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>고른 음식은 무조건 지켜지는 조건이 돼요. 모두에게 보여요.</span>
+        </sc-if>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; border-radius: 22px; background: var(--surface); border: 1px solid var(--line)">
+      <button class="acc" aria-expanded="{{ optOpen }}" aria-controls="v3-opt" onClick="{{ toggleOpt }}">
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; line-height: 21px; font-weight: 700">맞춤 추천받기 <span style="font-weight: 500; color: var(--text-tertiary)">(선택)</span></span>
+          <span class="cap">{{ optSummary }}</span>
+        </span>
+        <sc-if value="{{ optClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--text-secondary)"><path d="M6 9l6 6 6-6"></path></svg></sc-if>
+        <sc-if value="{{ optOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--text-secondary)"><path d="M6 15l6-6 6 6"></path></svg></sc-if>
+      </button>
+      <sc-if value="{{ optOpen }}" hint-placeholder-val="{{ false }}">
+        <div id="v3-opt" style="display: flex; flex-direction: column; gap: 20px; padding: 16px 16px 20px; border-top: 1px solid var(--line)">
+          <div class="q">
+            <span class="lbl">음식 취향</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <sc-for list="{{ cuisines }}" as="o" hint-placeholder-count="5"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.toggle }}">{{ o.label }}</button></sc-for>
+            </div>
+          </div>
+          <div class="q">
+            <span class="lbl">1인 예산</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <sc-for list="{{ budgets }}" as="o" hint-placeholder-count="4"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
+            </div>
+            <span class="cap">예산은 누구 것인지 보이지 않아요. “예산 초과 1명”처럼만 표시돼요.</span>
+          </div>
+          <div class="q">
+            <span class="lbl">원하는 분위기</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <sc-for list="{{ moods }}" as="o" hint-placeholder-count="5"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.toggle }}">{{ o.label }}</button></sc-for>
+              <button class="pick" onClick="{{ openSheet }}" aria-haspopup="dialog">{{ moreLabel }}</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line)">
+      <span style="font-size: 14px; font-weight: 700">이렇게 진행돼요</span>
+      <span class="cap" style="color: var(--ink)">1. 만들자마자 내 출발지 기준으로 3~4곳을 먼저 추천해요.</span>
+      <span class="cap" style="color: var(--ink)">2. 친구들은 링크로 들어와 출발지와 꼭 지킬 조건을 남겨요.</span>
+      <span class="cap" style="color: var(--ink)">3. 마감은 예약 확정 한 번뿐이에요. 그 전엔 언제든 바꿀 수 있어요.</span>
+    </section>
+  </main>
+
+  <nav style="position: absolute; top: 0; left: 0; right: 0; height: 64px; padding: 10px 16px 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
+    <span class="circ glass" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></span>
+    <span class="glass" style="height: 36px; padding: 0 14px; border-radius: 18px; display: flex; align-items: center; font-size: 13px; font-weight: 500">새 모임</span>
+    <span style="width: 44px"></span>
+  </nav>
+
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 16px 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(to top, var(--bg) 64%, rgba(245,246,248,0))">
+    <sc-if value="{{ valid }}" hint-placeholder-val="{{ false }}">
+      <a href="V3-2-Board-Anchor.dc.html" class="cta">모임 만들기</a>
+      <span class="cap">만들면 친구에게 보낼 링크가 생겨요.</span>
+    </sc-if>
+    <sc-if value="{{ invalid }}" hint-placeholder-val="{{ true }}">
+      <button class="cta" aria-disabled="true" onClick="{{ tryNext }}">모임 만들기</button>
+      <span class="cap">{{ missingText }}</span>
+    </sc-if>
+  </footer>
+  <sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSheet }}" style="position: absolute; inset: 0; background: rgba(17,19,24,0.36)"></div>
+    <section role="dialog" aria-modal="true" aria-labelledby="v3-sheet-t" style="position: absolute; left: 0; right: 0; bottom: 0; height: 633px; padding: 10px 16px 0; box-sizing: border-box; border-radius: 22px 22px 0 0; background: var(--surface); display: flex; flex-direction: column; gap: 14px">
+      <span style="align-self: center; width: 36px; height: 5px; flex-shrink: 0; border-radius: 3px; background: var(--line-strong)"></span>
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 id="v3-sheet-t" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">분위기 더 고르기</h2>
+        <span class="cap">{{ selCount }}개 선택</span>
+      </div>
+      <div class="field" style="{{ qStyle }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--text-secondary); flex-shrink: 0"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input aria-label="분위기 검색" value="{{ q }}" onChange="{{ onQ }}" placeholder="루프탑, 콜키지, 노키즈존처럼 검색">
+      </div>
+      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span class="lbl">{{ g.title }}</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <sc-for list="{{ g.items }}" as="o" hint-placeholder-count="4"><button class="pick" aria-pressed="{{ o.on }}" onClick="{{ o.toggle }}">{{ o.label }}</button></sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+          <span class="cap">“{{ q }}”에 맞는 분위기가 없어요. 다른 말로 검색해 주세요.</span>
+        </sc-if>
+      </div>
+      <div style="flex-shrink: 0; margin: 0 -16px; padding: 12px 16px 26px; border-top: 1px solid var(--line)">
+        <button class="cta" onClick="{{ closeSheet }}">{{ doneLabel }}</button>
+      </div>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { from: '성수역', focused: true, park: null, allergy: [], cuisine: [], budget: null, mood: [], tried: false, sheet: false, q: '', optOpen: false };
+    this.fromRef = (el) => { this.fromEl = el; };
+  }
+  // 다른 칩·버튼을 누르면 출발지 포커스를 해제하고 상태를 바꾼다
+  blurSet(next) {
+    if (this.fromEl && typeof this.fromEl.blur === 'function') this.fromEl.blur();
+    this.setState(Object.assign({ focused: false }, next || {}));
+  }
+  renderVals() {
+    const { from, focused, park, allergy, cuisine, budget, mood, tried, sheet, q, optOpen } = this.state;
+    const multi = (key, arr, list) => list.map((label) => ({ label, on: arr.includes(label), toggle: () => this.blurSet({ [key]: arr.includes(label) ? arr.filter((x) => x !== label) : arr.concat([label]) }) }));
+    const NONE = '없어요';
+    const foods = ['갑각류', '견과류', '유제품', '밀가루', NONE].map((label) => ({
+      label, on: allergy.includes(label),
+      toggle: () => this.blurSet({ allergy: allergy.includes(label) ? allergy.filter((x) => x !== label) : label === NONE ? [NONE] : allergy.filter((x) => x !== NONE).concat([label]) })
+    }));
+    const TOP = ['조용히 대화하기 좋은', '프라이빗 룸', '가성비·캐주얼', '기념일·분위기 좋은', '단체석·넓은 테이블'];
+    const GROUPS = [
+      ['대화·소음', ['조용히 대화하기 좋은', '음악이 잔잔한', '활기찬 펍 분위기', '시끌벅적한 노포']],
+      ['좌석·공간', ['프라이빗 룸', '칸막이 테이블', '창가석', '야외·테라스', '루프탑', '단체석·넓은 테이블']],
+      ['모임 성격', ['오래 머물기 좋은', '사진 찍기 좋은', '격식 있는', '기념일·분위기 좋은', '가성비·캐주얼']],
+      ['편의·정책', ['콜키지 가능', '노키즈존', '반려동물 동반', '늦게까지 영업']]
+    ];
+    const text = (q || '').trim();
+    const extra = mood.filter((x) => !TOP.includes(x)).length;
+    const groups = GROUPS.map(([title, list]) => ({ title, items: multi('mood', mood, list.filter((x) => !text || x.includes(text))) })).filter((g) => g.items.length > 0);
+    const hasFrom = !!from.trim(), hasPark = park !== null, hasFood = allergy.length > 0;
+    const doneCount = 1 + (hasFrom ? 1 : 0) + (hasPark ? 1 : 0) + (hasFood ? 1 : 0);
+    const miss = [!hasFrom && '출발지', !hasPark && '주차', !hasFood && '못 먹는 음식'].filter(Boolean);
+    const optCount = cuisine.filter((x) => x !== '상관없어요').length + (budget && budget !== '상관없어요' ? 1 : 0) + mood.length;
+    const errFrom = tried && !hasFrom;
+    return {
+      from, fromRef: this.fromRef,
+      onFrom: (e) => this.setState({ from: e.target.value }),
+      onFocusFrom: () => this.setState({ focused: true }),
+      onBlurFrom: () => this.setState({ focused: false }),
+      blurOnly: () => this.blurSet(),
+      fromStyle: errFrom ? 'border-color: var(--error-solid); box-shadow: inset 0 0 0 0.5px var(--error-solid)' : focused ? 'border-color: var(--ink); box-shadow: inset 0 0 0 0.5px var(--ink), 0 0 0 3px var(--ink-subtle); cursor: text' : 'cursor: text',
+      errFrom, okFrom: !errFrom,
+      dFrom: hasFrom, nFrom: !hasFrom, dPark: hasPark, nPark: !hasPark, dFood: hasFood, nFood: !hasFood,
+      doneCount,
+      segs: [0, 1, 2, 3].map((i) => ({ style: 'height: 4px; border-radius: 2px; background: ' + (i < doneCount ? 'var(--ink)' : 'var(--line-strong)') })),
+      parkOpts: [['필요해요', true], ['필요 없어요', false]].map(([label, v]) => ({ label, on: park === v, pick: () => this.blurSet({ park: park === v ? null : v }) })),
+      parking: park === true, errPark: tried && !hasPark,
+      allergies: foods, hasAllergy: allergy.some((x) => x !== NONE), errFood: tried && !hasFood,
+      optOpen, optClosed: !optOpen,
+      toggleOpt: () => this.blurSet({ optOpen: !optOpen }),
+      optSummary: optCount > 0 ? optCount + '개 골랐어요 · 보드에서도 바꿀 수 있어요' : '음식 취향 · 1인 예산 · 분위기',
+      cuisines: multi('cuisine', cuisine, ['한식', '일식', '양식', '중식', '상관없어요']),
+      budgets: ['2만원 이하', '3만원 이하', '5만원 이하', '상관없어요'].map((label) => ({ label, on: budget === label, pick: () => this.blurSet({ budget: budget === label ? null : label }) })),
+      moods: multi('mood', mood, TOP.concat(mood.filter((x) => !TOP.includes(x)))),
+      moreLabel: extra > 0 ? '+ 더보기 (' + extra + '개 더 선택)' : '+ 더보기',
+      sheet, openSheet: () => this.blurSet({ sheet: true, q: '' }), closeSheet: () => this.setState({ sheet: false }),
+      q, onQ: (e) => this.setState({ q: e.target.value }), qStyle: text ? 'border-color: var(--ink); box-shadow: inset 0 0 0 0.5px var(--ink); cursor: text' : 'cursor: text',
+      groups, noMatch: !!text && groups.length === 0,
+      selCount: mood.length, doneLabel: mood.length ? mood.length + '개 선택 완료' : '닫기',
+      valid: miss.length === 0, invalid: miss.length > 0,
+      missingText: miss.length ? miss.join(', ') + (miss[miss.length - 1] === '못 먹는 음식' ? '을' : '를') + ' 정하면 만들 수 있어요.' : '',
+      tryNext: () => this.blurSet({ tried: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

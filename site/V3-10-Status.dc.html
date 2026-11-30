@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>V3-10 예약 진행 상황</title>
+<meta name="viewport" content="width=390, initial-scale=1, viewport-fit=cover">
+<style>x-dc{display:none}html,body{margin:0;background:#F5F6F8}#dc-root{width:390px;margin:0 auto}</style>
+<script src="./dc.js"></script>
+<link rel="stylesheet" href="ds/daum-moim/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--ink)}
+.cta{transition:background-color .15s ease,box-shadow .15s ease}
+.cta:hover{background:var(--ink-hover);color:var(--on-ink)}
+.cta:active{background:var(--ink-pressed);color:var(--on-ink)}
+.glass{background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);backdrop-filter:blur(var(--blur-glass)) saturate(180%);border:1px solid var(--glass-edge);box-shadow:var(--shadow-glass)}
+.circ{width:44px;height:44px;border-radius:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer;padding:0}
+.cta{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);box-sizing:border-box;border-radius:var(--radius-pill);border:0;background:var(--ink);color:var(--on-ink);font:700 16px var(--font-sans);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:var(--shadow-cta);cursor:pointer}
+.sub{width:100%;height:54px;flex-shrink:0;padding:0 var(--space-6);border-radius:var(--radius-pill);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 16px var(--font-sans);color:var(--ink);text-decoration:none;cursor:pointer}
+.cap{font-size:12px;line-height:17px;color:var(--text-secondary)}
+.lbl{font-size:13px;font-weight:500;color:var(--text-secondary)}
+.h1{margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-0.02em}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.pick{height:34px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--text-secondary);box-sizing:border-box;font:500 13px var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.pick[aria-pressed="true"]{background:var(--ink-subtle);border-color:var(--ink);box-shadow:inset 0 0 0 0.5px var(--ink);color:var(--ink);font-weight:700}
+.pick[aria-pressed="true"]:not(.react)::before{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat}
+.sub.soft{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
+.sub.soft:hover{background:var(--surface-sunken)}
+.cta:focus-visible,.sub:focus-visible,.pick:focus-visible,.circ:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.cta[aria-disabled="true"]{background:var(--disabled-surface);color:var(--disabled-text);box-shadow:none;cursor:not-allowed}
+.sub.glass:hover{background:var(--surface)}
+.av{width:24px;height:24px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--on-ink);border:2px solid var(--surface)}
+.av.wait{background:var(--surface);color:var(--text-tertiary);border:1.5px dashed var(--line-strong)}
+.field{display:flex;align-items:center;gap:8px;height:50px;box-sizing:border-box;padding:0 16px;border-radius:25px;background:var(--surface);border:1px solid var(--line-strong)}
+.field input{flex:1;min-width:0;border:0;padding:0;background:none;font:500 15px var(--font-sans);color:var(--ink)}
+.lock{display:flex;gap:6px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--must-tint);color:var(--must-text);font-size:12px;line-height:17px;font-weight:500}
+
+</style>
+<style>
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row2:last-child{border-bottom:0}
+.k{color:var(--text-secondary);font-size:13px}
+.st{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700}
+.dot{width:22px;height:22px;flex-shrink:0;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.new{padding:1px 6px;border-radius:6px;background:var(--wait-tint);color:var(--ink);font-weight:700}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); color: var(--ink); letter-spacing: -0.01em">
+  <main style="position: absolute; inset: 0; padding: 72px 16px 150px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="st" style="align-self: flex-start; {{ badgeStyle }}">{{ badge }}</span>
+      <h1 class="h1">{{ title }}</h1>
+      <span class="cap">{{ sub }}</span>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line)">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect width=%2296%22 height=%2296%22 fill=%22%2325262B%22/%3E%3Crect x=%228%22 y=%2226%22 width=%2280%22 height=%2244%22 rx=%2212%22 fill=%22%233B3C42%22/%3E%3Crect x=%2212%22 y=%2230%22 width=%2272%22 height=%2236%22 rx=%2210%22 fill=%22%23F1ECE3%22/%3E%3Cpath d=%22M22 48c8-12 30-14 44-6l8-6v24l-8-6c-14 8-36 6-44-6z%22 fill=%22%23C88A3E%22/%3E%3Cpath d=%22M28 48c8-8 26-9 36-4%22 stroke=%22%239A6528%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M32 52c8 4 22 4 30 0%22 stroke=%22%239A6528%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3Ccircle cx=%2228%22 cy=%2246%22 r=%222%22 fill=%22%232A1E14%22/%3E%3Cg stroke=%22%23B9732F%22 stroke-width=%221.2%22%3E%3Cpath d=%22M40 41v14M46 40v16M52 40v16M58 41v14%22/%3E%3C/g%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%229%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2278%22 cy=%2278%22 r=%226%22 fill=%22%23D9C28A%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%227%22 fill=%22%23F4EFE6%22/%3E%3Ccircle cx=%2218%22 cy=%2280%22 r=%224.5%22 fill=%22%236E9C47%22/%3E%3C/svg%3E') center / cover no-repeat, #25262B"></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 16px; font-weight: 700">다이닝 온</span>
+          <span class="cap">{{ when }}</span>
+        </span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0; padding-top: 4px; border-top: 1px solid var(--line)">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; gap: 12px; align-items: flex-start; padding-top: 12px">
+            <span class="dot" style="{{ s.dotStyle }}">{{ s.mark }}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px">
+              <span style="{{ s.labelStyle }}">{{ s.label }}</span>
+              <span class="cap">{{ s.note }}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+        <a href="V3-11-ManualSync.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--ink-subtle); text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700">가게에서 내용을 바꿔 확정했나요?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <span class="cap" style="margin-top: -6px">전화나 문자로 조율했다면 바뀐 것만 골라 바로 확정할 수 있어요.</span>
+      </sc-if>
+    </section>
+  </main>
+
+  <nav style="position: absolute; top: 0; left: 0; right: 0; height: 64px; padding: 10px 16px 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
+    <a href="V3-6-Quorum.dc.html" class="circ glass" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <span class="glass" style="height: 36px; padding: 0 14px; border-radius: 18px; display: flex; align-items: center; font-size: 13px; font-weight: 500">예약 진행 상황</span>
+    <span style="width: 44px"></span>
+  </nav>
+
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(to top, var(--bg) 64%, rgba(245,246,248,0))">
+    <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+      <button class="cta" onClick="{{ openContact }}" aria-haspopup="dialog">가게에 연락하기</button>
+      <span class="cap">보통 1시간 안에 답이 와요. 확정되면 모두에게 알려드려요.</span>
+    </sc-if>
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <a href="V3-12-Ticket.dc.html" class="cta">확정 티켓 보기</a>
+      <span class="cap">가게가 시간을 바꿔 확정했어요. 바뀐 내용을 확인해 주세요.</span>
+    </sc-if>
+  </footer>
+  <sc-if value="{{ contact }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeContact }}" style="position: absolute; inset: 0; background: rgba(17,19,24,0.36)"></div>
+    <section role="dialog" aria-modal="true" aria-labelledby="v310-ct" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px 28px; box-sizing: border-box; border-radius: 28px 28px 0 0; background: var(--bg); display: flex; flex-direction: column; gap: 12px">
+      <span style="align-self: center; width: 36px; height: 5px; flex-shrink: 0; border-radius: 3px; background: var(--line-strong)"></span>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 4px">
+        <h2 id="v310-ct" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">다이닝 온에 연락하기</h2>
+        <span class="cap" style="font-size: 13px; line-height: 18px">가게와 조율한 내용은 '바뀐 내용 반영'으로 모두에게 알릴 수 있어요.</span>
+      </div>
+      <a href="sms:0212345678?&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%2012%EC%9B%94%204%EC%9D%BC%20(%EA%B8%88)%20%EC%98%A4%ED%9B%84%207%EC%8B%9C%204%EB%AA%85%20%EB%A3%B8%20%EC%98%88%EC%95%BD%20%EC%9A%94%EC%B2%AD%20%EA%B1%B4%EC%9C%BC%EB%A1%9C%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A0%A4%EC%9A%94." style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; box-sizing: border-box; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none">
+        <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--ink-subtle); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">메시지 보내기</span><span class="cap">예약 내용이 미리 적혀 있어요. 영업 중이 아니어도 남길 수 있어요.</span></span>
+      </a>
+      <a href="tel:0212345678" style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; box-sizing: border-box; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none">
+        <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--ink-subtle); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">전화하기</span><span class="cap">02-1234-5678 · 오늘 오후 10:00까지 영업</span></span>
+      </a>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["가게 확인 중","가게가 바꿔서 확정 (시스템 연동)"],"default":"가게 확인 중","section":"시연 상태"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { contact: false }; }
+  renderVals() {
+    const done = (this.props.state ?? '가게 확인 중') !== '가게 확인 중';
+    const ON = 'background: var(--ok-solid); color: var(--on-ink)', NOW = 'background: var(--wait-solid); color: var(--on-wait)', OFF = 'background: var(--surface); color: var(--text-tertiary); border: 1.5px dashed var(--line-strong); box-sizing: border-box';
+    const B = 'font-size: 14px; font-weight: 700', N = 'font-size: 14px; font-weight: 500; color: var(--text-secondary)';
+    return {
+      pending: !done, done,
+      contact: this.state.contact, openContact: () => this.setState({ contact: true }), closeContact: () => this.setState({ contact: false }),
+      badge: done ? '예약 확정 · 가게 조율 반영' : '가게 확인 중',
+      badgeStyle: done ? 'background: var(--ok-tint); color: var(--ok-text)' : 'background: var(--wait-tint); color: var(--wait-text)',
+      title: done ? '가게가 시간을 바꿔 확정했어요' : '가게에서 확인하고 있어요',
+      sub: done ? '오후 7:00 자리가 없어 오후 7:30으로 확정됐어요.' : '(목) 오후 2:10에 예약을 요청했어요.',
+      when: done ? '12월 4일 (금) 오후 7:30 · 4명 · 룸' : '12월 4일 (금) 오후 7:00 · 4명 · 룸',
+      steps: [
+        { label: '예약 요청 보냄', note: '(목) 오후 2:10', mark: '✓', dotStyle: ON, labelStyle: B },
+        { label: '가게 확인', note: done ? '(목) 오후 2:42 · 시간 조율' : '지금 확인하고 있어요', mark: done ? '✓' : '2', dotStyle: done ? ON : NOW, labelStyle: B },
+        { label: '예약 확정', note: done ? '(목) 오후 2:42 · 가게가 확정' : '확정되면 모두에게 알려요', mark: done ? '✓' : '3', dotStyle: done ? ON : OFF, labelStyle: done ? B : N }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
